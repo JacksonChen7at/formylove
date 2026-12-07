@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For Annabell ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #ffe6eb 0%, #ffc2d1 100%);
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      color: #590d22;
+    }
+
+    /* Falling ❤️A❤️ Background Effect */
+    #falling-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .falling-item {
+      position: absolute;
+      top: -50px;
+      font-weight: bold;
+      color: #c9184a;
+      user-select: none;
+      animation: fall linear forwards;
+      text-shadow: 0 2px 4px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      90% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(110vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* Center Stage Container */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .stage.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* STAGE 1: Envelope */
+    .envelope-wrapper {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 35px 25px;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(201, 24, 74, 0.2);
+      border: 2px solid #ffccd5;
+      width: 100%;
+    }
+
+    .envelope-icon {
+      font-size: 110px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      transition: transform 0.08s ease;
+      filter: drop-shadow(0 8px 15px rgba(201, 24, 74, 0.25));
+    }
+
+    .envelope-icon:active {
+      transform: scale(0.88);
+    }
+
+    .shake {
+      animation: shakeAnim 0.25s ease;
+    }
+
+    @keyframes shakeAnim {
+      0% { transform: rotate(0deg) scale(1.05); }
+      25% { transform: rotate(-10deg) scale(1.05); }
+      50% { transform: rotate(10deg) scale(1.05); }
+      75% { transform: rotate(-6deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .tap-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-top: 15px;
+      color: #a4133c;
+    }
+
+    .tap-subtitle {
+      font-size: 0.95rem;
+      color: #800f2f;
+      margin-top: 6px;
+    }
+
+    .counter-text {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #ff4d6d;
+      margin: 15px 0 10px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #ffe5ec;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #ffb3c1;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff758f, #ff4d6d, #c9184a);
+      border-radius: 999px;
+      transition: width 0.1s ease;
+    }
+
+    /* STAGE 2: Letter Card */
+    .letter-card {
+      background: #fff9fa;
+      padding: 30px 24px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(164, 19, 60, 0.22);
+      border: 2px solid #ffb3c1;
+      text-align: left;
+      max-height: 78vh;
+      overflow-y: auto;
+      width: 100%;
+    }
+
+    .letter-header {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c9184a;
+      margin-bottom: 15px;
+      text-align: center;
+      border-bottom: 2px dashed #ffccd5;
+      padding-bottom: 10px;
+    }
+
+    .letter-body {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #590d22;
+      white-space: pre-line;
+    }
+
+    .letter-signoff {
+      margin-top: 20px;
+      font-weight: 700;
+      color: #a4133c;
+      text-align: right;
+      font-size: 1.1rem;
+    }
+
+    /* STAGE 3: How Much I Love You */
+    .love-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 30px 24px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(2
