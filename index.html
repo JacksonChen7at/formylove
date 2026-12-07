@@ -387,9 +387,13 @@
     <div class="letter-card">
       <div class="letter-header">Dear Annabell ❤️</div>
       <div class="letter-body">
-        You actually made it through everything! I made this little website just for you because I wanted to remind you how special you are to me.
+        You actually made it through all 100 taps and outsmarted the button! I wanted to build this special place just for you because ordinary words could never fully capture how much you mean to me. 
 
-        Every single day with you makes me happier than I ever thought possible. From the little moments we share to the way you always make me smile, I'm so lucky to have you in my life.
+        Looking back at everything we share, every single day with you feels like a gift. You have this amazing way of turning ordinary moments into memories I cherish forever. Whenever I’m having a rough day, just hearing your voice or seeing your smile is all it takes to make everything better. 
+
+        I love how caring, thoughtful, and wonderfully unique you are. You inspire me to be a better person, and you bring so much warmth and laughter into my world. Thank you for trusting me, for standing by my side, and for sharing your heart with me. 
+
+        No matter where life takes us or what tomorrow brings, I want you to know that I am always on your team, rooting for you, and completely devoted to you. 
 
         Thank you for being you, Annabell.
       </div>
@@ -526,7 +530,7 @@
       const padding = 25;
 
       const yesRect = btnYes.getBoundingClientRect();
-      const safetyBuffer = 35; // Generous buffer so "No" never overlaps growing "Yes"
+      const safetyBuffer = 35;
 
       let randomX, randomY;
       let attempts = 0;
@@ -542,7 +546,6 @@
         const noRight = randomX + noWidth;
         const noBottom = randomY + noHeight;
 
-        // Check collision against the dynamically scaling Yes button rect
         overlapsYes = !(
           noRight < yesRect.left - safetyBuffer ||
           randomX > yesRect.right + safetyBuffer ||
