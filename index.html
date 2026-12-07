@@ -189,7 +189,7 @@
       align-items: center;
       margin-top: 20px;
       position: relative;
-      min-height: 60px;
+      min-height: 80px;
     }
 
     .btn-yes {
@@ -521,36 +521,33 @@
 
       btnNo.style.position = "fixed";
 
-      const noWidth = btnNo.offsetWidth || 100;
+      const noWidth = btnNo.offsetWidth || 110;
       const noHeight = btnNo.offsetHeight || 48;
-      const padding = 20;
+      const padding = 25;
 
-      // Get the exact position and scaled size of the Yes button
       const yesRect = btnYes.getBoundingClientRect();
-      const buffer = 20; // Extra safety gap around the Yes button
+      const safetyBuffer = 35; // Generous buffer so "No" never overlaps growing "Yes"
 
       let randomX, randomY;
       let attempts = 0;
       let overlapsYes = true;
 
-      // Keep picking random spots until it does NOT overlap the Yes button
-      while (overlapsYes && attempts < 50) {
-        const maxX = Math.max(padding, window.innerWidth - noWidth - padding);
-        const maxY = Math.max(padding, window.innerHeight - noHeight - padding);
+      while (overlapsYes && attempts < 100) {
+        const maxX = window.innerWidth - noWidth - padding;
+        const maxY = window.innerHeight - noHeight - padding;
 
-        randomX = padding + Math.random() * (maxX - padding);
-        randomY = padding + Math.random() * (maxY - padding);
+        randomX = padding + Math.random() * Math.max(10, maxX - padding);
+        randomY = padding + Math.random() * Math.max(10, maxY - padding);
 
-        const noLeft = randomX;
         const noRight = randomX + noWidth;
-        const noTop = randomY;
         const noBottom = randomY + noHeight;
 
+        // Check collision against the dynamically scaling Yes button rect
         overlapsYes = !(
-          noRight < yesRect.left - buffer ||
-          noLeft > yesRect.right + buffer ||
-          noBottom < yesRect.top - buffer ||
-          noTop > yesRect.bottom + buffer
+          noRight < yesRect.left - safetyBuffer ||
+          randomX > yesRect.right + safetyBuffer ||
+          noBottom < yesRect.top - safetyBuffer ||
+          randomY > yesRect.bottom + safetyBuffer
         );
 
         attempts++;
