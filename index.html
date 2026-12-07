@@ -358,13 +358,13 @@
   <!-- Sweet Popup for Yes Click -->
   <div id="yes-popup">Aww, I love you too! ❤️</div>
 
-  <!-- STAGE 1: 100-Click Envelope -->
+  <!-- STAGE 1: 1000-Click Envelope -->
   <div id="stage-envelope" class="stage active">
     <div class="envelope-wrapper">
       <div id="envelope" class="envelope-icon" onclick="tapEnvelope()">💌</div>
       <div class="tap-title">A Secret Envelope for Annabell</div>
-      <div class="tap-subtitle">Tap it 100 times to break the seal!</div>
-      <div id="counter-text" class="counter-text">0 / 100</div>
+      <div class="tap-subtitle">Tap it 1000 times to break the seal!</div>
+      <div id="counter-text" class="counter-text">0 / 1000</div>
       <div class="progress-bar-bg">
         <div id="progress-fill" class="progress-bar-fill"></div>
       </div>
@@ -387,7 +387,7 @@
     <div class="letter-card">
       <div class="letter-header">Dear Annabell ❤️</div>
       <div class="letter-body">
-        You actually made it through all 100 taps and outsmarted the button! I wanted to build this special place just for you because ordinary words could never fully capture how much you mean to me. 
+        You actually made it through all 1000 taps and outsmarted the button! I wanted to build this special place just for you because ordinary words could never fully capture how much you mean to me. 
 
         Looking back at everything we share, every single day with you feels like a gift. You have this amazing way of turning ordinary moments into memories I cherish forever. Whenever I’m having a rough day, just hearing your voice or seeing your smile is all it takes to make everything better. 
 
@@ -407,7 +407,7 @@
     <div class="love-card">
       <div class="love-title">How Much Do I Love You?</div>
       <div class="infinity-badge">∞ %</div>
-      <p style="color: #800f2f; font-size: 0.95rem;">More than words (or 100 clicks) could ever measure.</p>
+      <p style="color: #800f2f; font-size: 0.95rem;">More than words (or 1000 clicks) could ever measure.</p>
       
       <div id="reason-box" class="reason-box">
         Tap the button below to see a reason why I love you!
@@ -443,9 +443,9 @@
 
     setInterval(createFallingItem, 300);
 
-    // 2. 100-Click Envelope Logic
+    // 2. 1000-Click Envelope Logic
     let taps = 0;
-    const maxTaps = 100;
+    const maxTaps = 1000;
     const envelopeEl = document.getElementById("envelope");
     const counterText = document.getElementById("counter-text");
     const progressFill = document.getElementById("progress-fill");
@@ -461,9 +461,9 @@
       void envelopeEl.offsetWidth;
       envelopeEl.classList.add("shake");
 
-      if (taps === 50) {
+      if (taps === 500) {
         envelopeEl.innerText = "💖";
-      } else if (taps === 90) {
+      } else if (taps === 900) {
         envelopeEl.innerText = "💝";
       }
 
