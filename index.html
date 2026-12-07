@@ -217,6 +217,7 @@
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       position: relative;
+      z-index: 20;
       transition: background 0.2s ease;
     }
 
@@ -397,10 +398,10 @@
     </div>
   </div>
 
-  <!-- STAGE 4: How Much I Love Her -->
+  <!-- STAGE 4: How Much I Love You -->
   <div id="stage-love" class="stage">
     <div class="love-card">
-      <div class="love-title">How Much Do I Love Annabell?</div>
+      <div class="love-title">How Much Do I Love You?</div>
       <div class="infinity-badge">∞ %</div>
       <p style="color: #800f2f; font-size: 0.95rem;">More than words (or 100 clicks) could ever measure.</p>
       
@@ -492,7 +493,6 @@
     const yesPopup = document.getElementById("yes-popup");
 
     function handleYesClick() {
-      // Set unique popup message for each question (without name on the 3rd)
       yesPopup.innerText = popupMessages[currentQuestionIndex];
       yesPopup.classList.add("show");
 
@@ -501,16 +501,13 @@
         currentQuestionIndex++;
 
         if (currentQuestionIndex < questions.length) {
-          // Load next question
           questionTextEl.innerText = questions[currentQuestionIndex];
-          // Reset button sizes and positions safely
           yesClickScale = 1;
           btnYes.style.transform = `scale(1)`;
           btnNo.style.position = "relative";
           btnNo.style.left = "0px";
           btnNo.style.top = "0px";
         } else {
-          // Finished all 3 questions, go to letter stage
           document.getElementById("stage-questions").classList.remove("active");
           document.getElementById("stage-letter").classList.add("active");
         }
@@ -522,13 +519,43 @@
       yesClickScale += 0.12;
       btnYes.style.transform = `scale(${yesClickScale})`;
 
-      // Teleport No button randomly and keep it strictly inside window bounds
       btnNo.style.position = "fixed";
-      const padding = 60;
-      const maxX = window.innerWidth - 140;
-      const maxY = window.innerHeight - 100;
-      const randomX = Math.min(Math.max(padding, Math.random() * maxX), maxX - padding);
-      const randomY = Math.min(Math.max(padding, Math.random() * maxY), maxY - padding);
+
+      const noWidth = btnNo.offsetWidth || 100;
+      const noHeight = btnNo.offsetHeight || 48;
+      const padding = 20;
+
+      // Get the exact position and scaled size of the Yes button
+      const yesRect = btnYes.getBoundingClientRect();
+      const buffer = 20; // Extra safety gap around the Yes button
+
+      let randomX, randomY;
+      let attempts = 0;
+      let overlapsYes = true;
+
+      // Keep picking random spots until it does NOT overlap the Yes button
+      while (overlapsYes && attempts < 50) {
+        const maxX = Math.max(padding, window.innerWidth - noWidth - padding);
+        const maxY = Math.max(padding, window.innerHeight - noHeight - padding);
+
+        randomX = padding + Math.random() * (maxX - padding);
+        randomY = padding + Math.random() * (maxY - padding);
+
+        const noLeft = randomX;
+        const noRight = randomX + noWidth;
+        const noTop = randomY;
+        const noBottom = randomY + noHeight;
+
+        overlapsYes = !(
+          noRight < yesRect.left - buffer ||
+          noLeft > yesRect.right + buffer ||
+          noBottom < yesRect.top - buffer ||
+          noTop > yesRect.bottom + buffer
+        );
+
+        attempts++;
+      }
+
       btnNo.style.left = randomX + "px";
       btnNo.style.top = randomY + "px";
     }
