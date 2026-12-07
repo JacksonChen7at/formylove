@@ -202,7 +202,7 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 6px 18px rgba(201, 24, 74, 0.35);
-      transition: transform 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
+      transition: transform 0.2s ease;
       z-index: 5;
     }
 
@@ -216,8 +216,8 @@
       border-radius: 999px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      transition: background 0.2s ease;
       position: relative;
+      transition: background 0.2s ease;
     }
 
     /* Popup Message for Yes */
@@ -476,6 +476,13 @@
       "Are you ready for a lifetime of adventures with me?",
       "Do you promise to stay by my side forever?"
     ];
+    
+    const popupMessages = [
+      "Aww, I love you too! ❤️",
+      "Yay! Forever with you! 🥰",
+      "Best decision ever! 💖"
+    ];
+
     let currentQuestionIndex = 0;
     let yesClickScale = 1;
 
@@ -485,7 +492,8 @@
     const yesPopup = document.getElementById("yes-popup");
 
     function handleYesClick() {
-      // Show popup
+      // Set unique popup message for each question (without name on the 3rd)
+      yesPopup.innerText = popupMessages[currentQuestionIndex];
       yesPopup.classList.add("show");
 
       setTimeout(() => {
@@ -495,7 +503,7 @@
         if (currentQuestionIndex < questions.length) {
           // Load next question
           questionTextEl.innerText = questions[currentQuestionIndex];
-          // Reset button sizes slightly
+          // Reset button sizes and positions safely
           yesClickScale = 1;
           btnYes.style.transform = `scale(1)`;
           btnNo.style.position = "relative";
@@ -514,10 +522,13 @@
       yesClickScale += 0.12;
       btnYes.style.transform = `scale(${yesClickScale})`;
 
-      // Teleport No button randomly across the screen
+      // Teleport No button randomly and keep it strictly inside window bounds
       btnNo.style.position = "fixed";
-      const randomX = Math.random() * (window.innerWidth - 120);
-      const randomY = Math.random() * (window.innerHeight - 80);
+      const padding = 60;
+      const maxX = window.innerWidth - 140;
+      const maxY = window.innerHeight - 100;
+      const randomX = Math.min(Math.max(padding, Math.random() * maxX), maxX - padding);
+      const randomY = Math.min(Math.max(padding, Math.random() * maxY), maxY - padding);
       btnNo.style.left = randomX + "px";
       btnNo.style.top = randomY + "px";
     }
