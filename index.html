@@ -159,7 +159,92 @@
       transition: width 0.1s ease;
     }
 
-    /* STAGE 2: Letter Card */
+    /* STAGE 2: Questions Card */
+    .question-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 35px 25px;
+      border-radius: 24px;
+      box-shadow: 0 15px 35px rgba(201, 24, 74, 0.25);
+      border: 2px solid #ff8fa3;
+      width: 100%;
+    }
+
+    .question-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #c9184a;
+      margin-bottom: 22px;
+      line-height: 1.4;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .question-btns {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      position: relative;
+      min-height: 60px;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(201, 24, 74, 0.35);
+      transition: transform 0.2s ease, font-size 0.2s ease, padding 0.2s ease;
+      z-index: 5;
+    }
+
+    .btn-no {
+      background: #e0e0e0;
+      color: #590d22;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: background 0.2s ease;
+      position: relative;
+    }
+
+    /* Popup Message for Yes */
+    #yes-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: #fff;
+      border: 3px solid #ff4d6d;
+      padding: 25px 35px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(201, 24, 74, 0.3);
+      z-index: 100;
+      text-align: center;
+      color: #c9184a;
+      font-size: 1.4rem;
+      font-weight: 800;
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+
+    #yes-popup.show {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* STAGE 3: The Letter */
     .letter-card {
       background: #fff9fa;
       padding: 30px 24px;
@@ -197,7 +282,7 @@
       font-size: 1.1rem;
     }
 
-    /* STAGE 3: How Much I Love You */
+    /* STAGE 4: How Much I Love You */
     .love-card {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
@@ -269,6 +354,9 @@
   <!-- Background Falling ❤️A❤️ Effect -->
   <div id="falling-container"></div>
 
+  <!-- Sweet Popup for Yes Click -->
+  <div id="yes-popup">Aww, I love you too! ❤️</div>
+
   <!-- STAGE 1: 100-Click Envelope -->
   <div id="stage-envelope" class="stage active">
     <div class="envelope-wrapper">
@@ -282,12 +370,23 @@
     </div>
   </div>
 
-  <!-- STAGE 2: The Letter -->
+  <!-- STAGE 2: 3 Questions Game -->
+  <div id="stage-questions" class="stage">
+    <div class="question-card">
+      <div id="question-text" class="question-title">Will you be mine forever?</div>
+      <div class="question-btns">
+        <button id="btn-yes" class="btn-yes" onclick="handleYesClick()">Yes ❤️</button>
+        <button id="btn-no" class="btn-no" onmouseover="moveNoButton()" onclick="moveNoButton()">No 🙈</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STAGE 3: The Letter -->
   <div id="stage-letter" class="stage">
     <div class="letter-card">
       <div class="letter-header">Dear Annabell ❤️</div>
       <div class="letter-body">
-        You actually tapped it 100 times! I made this little website just for you because I wanted to remind you how special you are to me.
+        You actually made it through everything! I made this little website just for you because I wanted to remind you how special you are to me.
 
         Every single day with you makes me happier than I ever thought possible. From the little moments we share to the way you always make me smile, I'm so lucky to have you in my life.
 
@@ -298,7 +397,7 @@
     </div>
   </div>
 
-  <!-- STAGE 3: How Much I Love Her -->
+  <!-- STAGE 4: How Much I Love Her -->
   <div id="stage-love" class="stage">
     <div class="love-card">
       <div class="love-title">How Much Do I Love Annabell?</div>
@@ -322,10 +421,9 @@
       item.classList.add("falling-item");
       item.innerText = "❤️A❤️";
 
-      // Random horizontal position, size, and fall speed
       const leftPos = Math.random() * 95;
-      const fontSize = Math.random() * 14 + 14; // 14px to 28px
-      const duration = Math.random() * 4 + 4; // 4s to 8s
+      const fontSize = Math.random() * 14 + 14;
+      const duration = Math.random() * 4 + 4;
 
       item.style.left = leftPos + "vw";
       item.style.fontSize = fontSize + "px";
@@ -333,13 +431,11 @@
 
       fallingContainer.appendChild(item);
 
-      // Clean up after falling finishes
       setTimeout(() => {
         item.remove();
       }, duration * 1000);
     }
 
-    // Spawn a new ❤️A❤️ every 300ms continuously
     setInterval(createFallingItem, 300);
 
     // 2. 100-Click Envelope Logic
@@ -356,35 +452,84 @@
       counterText.innerText = `${taps} / ${maxTaps}`;
       progressFill.style.width = `${(taps / maxTaps) * 100}%`;
 
-      // Trigger shake animation
       envelopeEl.classList.remove("shake");
-      void envelopeEl.offsetWidth; // reset animation
+      void envelopeEl.offsetWidth;
       envelopeEl.classList.add("shake");
 
-      // Change icon slightly as she gets closer
       if (taps === 50) {
         envelopeEl.innerText = "💖";
       } else if (taps === 90) {
         envelopeEl.innerText = "💝";
       }
 
-      // Open letter at 100 taps
       if (taps >= maxTaps) {
         setTimeout(() => {
           document.getElementById("stage-envelope").classList.remove("active");
-          document.getElementById("stage-letter").classList.add("active");
+          document.getElementById("stage-questions").classList.add("active");
         }, 300);
       }
     }
 
-    // 3. Transition to "How Much I Love You" Stage
+    // 3. 3 Questions Game Logic
+    const questions = [
+      "Will you be mine forever?",
+      "Are you ready for a lifetime of adventures with me?",
+      "Do you promise to stay by my side forever?"
+    ];
+    let currentQuestionIndex = 0;
+    let yesClickScale = 1;
+
+    const questionTextEl = document.getElementById("question-text");
+    const btnYes = document.getElementById("btn-yes");
+    const btnNo = document.getElementById("btn-no");
+    const yesPopup = document.getElementById("yes-popup");
+
+    function handleYesClick() {
+      // Show popup
+      yesPopup.classList.add("show");
+
+      setTimeout(() => {
+        yesPopup.classList.remove("show");
+        currentQuestionIndex++;
+
+        if (currentQuestionIndex < questions.length) {
+          // Load next question
+          questionTextEl.innerText = questions[currentQuestionIndex];
+          // Reset button sizes slightly
+          yesClickScale = 1;
+          btnYes.style.transform = `scale(1)`;
+          btnNo.style.position = "relative";
+          btnNo.style.left = "0px";
+          btnNo.style.top = "0px";
+        } else {
+          // Finished all 3 questions, go to letter stage
+          document.getElementById("stage-questions").classList.remove("active");
+          document.getElementById("stage-letter").classList.add("active");
+        }
+      }, 1200);
+    }
+
+    function moveNoButton() {
+      // Make Yes button grow bigger
+      yesClickScale += 0.12;
+      btnYes.style.transform = `scale(${yesClickScale})`;
+
+      // Teleport No button randomly across the screen
+      btnNo.style.position = "fixed";
+      const randomX = Math.random() * (window.innerWidth - 120);
+      const randomY = Math.random() * (window.innerHeight - 80);
+      btnNo.style.left = randomX + "px";
+      btnNo.style.top = randomY + "px";
+    }
+
+    // 4. Transition to "How Much I Love You" Stage
     function goToLoveStage() {
       document.getElementById("stage-letter").classList.remove("active");
       document.getElementById("stage-love").classList.add("active");
       showRandomReason();
     }
 
-    // 4. Reasons I Love You List
+    // 5. Reasons I Love You List
     const reasons = [
       "Your smile instantly makes my whole day better.",
       "The way you laugh is my favorite sound in the world.",
